@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: #fbfaf8;
+    color: #0b0b0c;
+  }
+  ::selection {
+    background-color: #c8102e;
+    color: #fbfaf8;
+  }
+  :focus-visible {
+    outline: 2px solid #c8102e;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* The brand signature: a lipstick-swipe underline that draws itself in on view/hover */
+  .swipe-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .swipe-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.15em;
+    height: 0.32em;
+    width: 100%;
+    background: #c8102e;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+    z-index: -1;
+  }
+  .swipe-underline.is-active::after,
+  .swipe-underline:hover::after {
+    transform: scaleX(1);
+  }
+
+  .container-glamify {
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  @media (min-width: 1024px) {
+    .container-glamify {
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
+    }
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-ink text-paper px-6 py-3 text-sm font-semibold uppercase tracking-widest2 transition-colors duration-200 hover:bg-glam-500;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-ink px-6 py-3 text-sm font-semibold uppercase tracking-widest2 transition-colors duration-200 hover:border-glam-500 hover:text-glam-500;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
